@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAI TRÒ CỦA CHAT GPT</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+    /* 🔴 BIẾN CHUẨN HÓA (STANDARD VARIABLES) */
+    :root {
+        --primary-color: #e83e8c; 
+        --accent-color: #ff85a2; 
+        --background-color: #f8f9fa; 
+        --card-bg: white;
+        --text-color: #343a40;
+        --shadow: 0 6px 15px rgba(0,0,0,0.1);
+        --border-radius: 12px;
+    }
+
+    body {
+        font-family: 'Poppins', 'Segoe UI', sans-serif;
+        margin: 0;
+        background: var(--background-color);
+        color: var(--text-color);
+        line-height: 1.6;
+    }
+
+    /* Nav Bar - Consistent Theme */
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        padding: 15px 10px;
+        background: var(--primary-color);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        background: var(--accent-color);
+        transition: background 0.3s, transform 0.2s;
+        text-transform: uppercase;
+        font-size: 14px;
+    }
+    nav a:hover {
+        background: #cc3377; 
+        transform: translateY(-1px);
+    }
+
+    .container {
+        max-width: 960px; 
+        margin: 40px auto;
+        padding: 30px;
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+    }
+
+    h1 {
+        color: var(--primary-color);
+        text-align: center;
+        margin-top: 0;
+        font-weight: 700;
+        font-size: 28px;
+        border-bottom: 3px solid #eee;
+        padding-bottom: 15px;
+    }
+
+    /* ➡️ BỐ CỤC CHÍNH ĐÃ TỐI ƯU */
+    .header-layout {
+        display: flex;
+        gap: 30px;
+        margin-top: 30px;
+        align-items: flex-start;
+    }
+
+    .btn-box-wrapper {
+        flex-shrink: 0; 
+        width: 300px; /* Chiều rộng cố định cho cột nút */
+    }
+
+    /* 📷 CHUẨN HÓA KÍCH CỠ ẢNH */
+    .image-box {
+        flex-grow: 1; /* Chiếm phần còn lại */
+        overflow: hidden;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        position: sticky; 
+        top: 80px;
+    }
+    
+    .image-box img {
+        width: 100%;
+        height: 500px; /* Kích thước cố định trên Desktop */
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Buttons */
+    .btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 15px 20px;
+        margin-bottom: 12px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s transform, 0.3s background;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        box-sizing: border-box;
+    }
+
+    .btn:hover {
+        background: #cc3377; 
+        transform: translateX(3px); 
+    }
+
+    /* Content Boxes */
+    .contentBox {
+        margin-top: -12px;
+        margin-bottom: 20px; 
+        background: #fdeff4;
+        padding: 20px;
+        border-radius: 0 0 8px 8px; 
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border-left: 5px solid var(--primary-color); 
+        display: none; 
+        animation: fadeIn 0.4s ease;
+        width: 100%; 
+        box-sizing: border-box;
+    }
+    .content-row {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .content-row img.icon {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+        margin-top: 5px;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* ======================================= */
+    /* 📱 MEDIA QUERY CHO THIẾT BỊ DI ĐỘNG */
+    /* ======================================= */
+    @media (max-width: 768px) {
+        
+        /* 1. CHUYỂN BỐ CỤC TỪ NGANG SANG DỌC */
+        .header-layout {
+            flex-direction: column; 
+            gap: 20px; 
+        }
+
+        /* 2. ĐẢM BẢO CỘT NÚT CHIẾM 100% CHIỀU RỘNG */
+        .btn-box-wrapper {
+            width: 100%; 
+            flex-shrink: 0;
+        }
+
+        /* 3. ĐIỀU CHỈNH CONTAINER CHÍNH */
+        .container {
+            padding: 20px 15px;
+            margin: 20px 0;
+        }
+
+        /* 4. XỬ LÝ ẢNH (Chuyển thành 100% và Hủy bỏ Sticky) */
+        .image-box {
+            order: -1;
+            width: 100%;
+            position: relative;
+            top: 0;
+        }
+        .image-box img {
+            height: 250px; 
+        }
+
+        /* 5. NÚT */
+        .btn {
+            padding: 15px 20px;
+            font-size: 15px;
+        }
+    }
+</style>
+
+<script>
+    /* 🛠️ HÀM JAVASCRIPT ĐỒNG BỘ */
+    function toggleSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        let isVisible = section.style.display === "block";
+
+        // Đóng tất cả các section khác trước
+        const allSections = document.querySelectorAll('.contentBox');
+        allSections.forEach(s => {
+            s.style.display = 'none';
+        });
+
+        // Chỉ mở section được chọn nếu nó chưa được mở
+        if (!isVisible) {
+            section.style.display = 'block';
+        }
+    }
+</script>
+
+</head>
+<body>
+
+<nav>
+    <a href="index.html">TRANG CHỦ</a>
+    <a href="muc1.html">THÔNG TIN</a>
+    <a href="muc2.html">VAI TRÒ</a>
+    <a href="muc3.html">NHỮNG SAI LẦM</a>
+    <a href="muc4.html">GIẢI PHÁP</a>
+</nav>
+
+<div class="container">
+    <h1>GIẢI PHÁP SỬ DỤNG AI</h1>
+
+    <div class="header-layout">
+        
+        <div class="btn-box-wrapper">
+            
+            <button class="btn" onclick="toggleSection('sec1')">Năng lực tự chủ, tự học</button>
+            <div id="sec1" class="contentBox">
+                <div class="content-row">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3233/3233376.png" class="icon" alt="Icon Tự học">
+                    <p>
+                        ChatGPT khuyến khích học sinh tự đặt vấn đề, tìm nguồn, tự đánh giá hiểu biết và lên kế hoạch học tập cá nhân.
+                    </p>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="toggleSection('sec2')">Năng lực giải quyết vấn đề</button>
+            <div id="sec2" class="contentBox">
+                <div class="content-row">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3233/3233376.png" class="icon" alt="Icon Giải quyết vấn đề">
+                    <p>
+                        ChatGPT cung cấp khung tư duy, phương pháp tiếp cận đa hướng và bước thực hiện để phân tích, thử nghiệm và lựa chọn giải pháp.
+                    </p>
+                </div>
+            </div>
+
+            <button class="btn" onclick="toggleSection('sec3')">Năng lực ngôn ngữ</button>
+            <div id="sec3" class="contentBox">
+                <div class="content-row">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3233/3233376.png" class="icon" alt="Icon Ngôn ngữ">
+                    <p>
+                        ChatGPT hỗ trợ phát triển kỹ năng đọc, viết, dịch và diễn đạt (cả tiếng Việt và ngoại ngữ) thông qua tương tác, sửa lỗi, gợi ý từ vựng và cấu trúc.
+                    </p>
+                </div>
+            </div>
+
+            <button class="btn" onclick="toggleSection('sec4')">Năng lực giao tiếp</button>
+            <div id="sec4" class="contentBox">
+                <div class="content-row">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3233/3233376.png" class="icon" alt="Icon Giao tiếp">
+                    <p>
+                        ChatGPT giúp rèn kỹ năng đặt câu hỏi, trình bày ý tưởng mạch lạc, xây dựng luận điểm và phản hồi xây dựng — cả bằng văn viết lẫn lời nói.
+                    </p>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="toggleSection('sec5')">Năng lực công nghệ thông tin</button>
+            <div id="sec5" class="contentBox">
+                <div class="content-row">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3233/3233376.png" class="icon" alt="Icon Công nghệ">
+                    <p>
+                        ChatGPT giúp học sinh tiếp cận kiến thức Tin học và lập trình dễ dàng hơn, đặc biệt là trong việc đọc hiểu mã, sửa lỗi, viết thuật toán và luyện tư duy lập trình.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1684369175833-4b445ad6bfb5?q=80&w=1568&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hình ảnh minh họa vai trò của AI">
+        </div>
+    </div>
+</div>
+</body>
+</html>

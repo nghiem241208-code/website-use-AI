@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TỔNG QUAN VỀ CHAT GPT</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    /* 🔴 BIẾN CHUẨN HÓA (STANDARD VARIABLES) */
+    :root {
+        --primary-color: #e83e8c; 
+        --accent-color: #ff85a2; 
+        --background-color: #f8f9fa; 
+        --card-bg: white;
+        --text-color: #343a40;
+        --shadow: 0 6px 15px rgba(0,0,0,0.1);
+        --border-radius: 12px;
+    }
+
+    body {
+        font-family: 'Poppins', 'Segoe UI', sans-serif;
+        margin: 0;
+        background: var(--background-color);
+        color: var(--text-color);
+        line-height: 1.6;
+    }
+
+    /* Nav Bar - Consistent Theme */
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        padding: 15px 10px;
+        background: var(--primary-color);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        background: var(--accent-color);
+        transition: background 0.3s, transform 0.2s;
+        text-transform: uppercase;
+        font-size: 14px;
+    }
+    nav a:hover {
+        background: #cc3377; 
+        transform: translateY(-1px);
+    }
+    .container {
+        max-width: 960px;
+        margin: 40px auto;
+        padding: 30px;
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+    }
+
+    h1 {
+        color: var(--primary-color);
+        text-align: center;
+        margin-top: 0;
+        font-weight: 700;
+        font-size: 28px;
+        border-bottom: 3px solid #eee;
+        padding-bottom: 15px;
+    }
+
+    /* ➡️ BỐ CỤC CHÍNH ĐÃ TỐI ƯU */
+    .header-layout {
+        display: flex;
+        gap: 30px;
+        margin-top: 30px;
+        align-items: flex-start;
+    }
+
+    .left-column {
+        flex: 3; /* Chiếm 60% */
+        display: flex;
+        flex-direction: column;
+    }
+
+    .image-box {
+        flex: 2; /* Chiếm 40% */
+        flex-shrink: 0;
+        position: sticky; 
+        top: 80px; 
+        background: var(--accent-color);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+    
+    /* 📷 CHUẨN HÓA KÍCH CỠ ẢNH */
+    .image-box img {
+        width: 100%;
+        height: 350px; /* Kích thước cố định trên Desktop */
+        object-fit: cover; 
+        display: block;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-size: 16px;
+        border: none;
+        font-weight: 600;
+        transition: 0.3s transform, 0.3s background;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        min-width: 180px;
+    }
+    .btn:hover {
+        background: #cc3377; 
+        transform: translateY(-2px);
+    }
+
+    .btn-group {
+        display: flex; 
+        flex-direction: row;
+        gap: 15px; 
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    #contentBox {
+        margin-top: 20px; 
+        background: #fdeff4; 
+        padding: 25px;
+        border-radius: var(--border-radius);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border-left: 5px solid var(--primary-color);
+        display: none;
+        animation: fadeIn 0.4s ease;
+    }
+    .content-row {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+    
+    .content-row img.icon {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        margin-top: 5px;
+    }
+
+    ul {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    ul li {
+        margin-bottom: 8px;
+        padding-left: 20px;
+        position: relative;
+    }
+    /* Ưu điểm - dấu check xanh */
+    ul li::before {
+        content: '✓'; 
+        color: #28a745; 
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+    }
+    
+    /* Hạn chế - dấu X đỏ */
+    #contentBox p:last-of-type ul li::before {
+        content: '✕'; 
+        color: #dc3545; 
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* ======================================= */
+    /* 📱 MEDIA QUERY CHO THIẾT BỊ DI ĐỘNG */
+    /* ======================================= */
+    @media (max-width: 768px) {
+        
+        /* 1. CHUYỂN BỐ CỤC TỪ NGANG SANG DỌC */
+        .header-layout {
+            flex-direction: column; 
+            gap: 20px; 
+        }
+
+        /* 2. ĐIỀU CHỈNH CONTAINER CHÍNH */
+        .container {
+            padding: 20px 15px;
+            margin: 20px 0;
+        }
+
+        /* 3. XỬ LÝ ẢNH (Chuyển thành 100% và Hủy bỏ Sticky) */
+        .image-box {
+            order: -1; /* Đưa ảnh lên đầu */
+            width: 100%; 
+            position: relative; 
+            top: 0;
+        }
+        .image-box img {
+            height: 250px; /* Kích thước nhỏ hơn trên Mobile */
+        }
+
+        /* 4. NÚT */
+        .btn-group {
+            flex-direction: column; 
+            gap: 10px;
+        }
+        .btn {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+        }
+    }
+</style>
+
+<script>
+function showContent() {
+    var box = document.getElementById("contentBox");
+    // Toggle hiển thị/ẩn nội dung
+    box.style.display = (box.style.display === "none" || box.style.display === "") ? "block" : "none";
+}
+</script>
+
+</head>
+<body>
+
+<nav>
+    <a href="index.html">TRANG CHỦ</a>
+    <a href="muc1.html">THÔNG TIN</a>
+    <a href="muc2.html">VAI TRÒ</a>
+    <a href="muc3.html">NHỮNG SAI LẦM</a>
+    <a href="muc4.html">GIẢI PHÁP</a>
+</nav>
+
+<div class="container">
+    <h1>TỔNG QUAN VỀ CHAT GPT</h1>
+
+    <div class="header-layout">
+        
+        <div class="left-column">
+            
+            <div class="btn-group">
+                <a href="https://chat.openai.com" target="_blank" style="text-decoration: none;">
+                    <button class="btn">Truy cập Chat GPT</button>
+                </a>
+                <button class="btn" onclick="showContent()">Giới thiệu</button>
+            </div>
+            
+            <div id="contentBox">
+                <div class="content-row">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" class="icon" alt="Icon Giới thiệu">
+                    <div>
+                        <p>
+                            ChatGPT là một hệ thống thông minh nhân tạo có thể hiểu và tạo ra ngôn ngữ như con người. Công cụ này giúp người dùng đặt câu hỏi, tìm kiếm thông tin, giải thích thông tin, và hỗ trợ người dùng trong quá trình học và học tập nhiều môn học khác nhau. ChatGPT hoạt động dựa trên những thông tin dữ liệu lớn để có thể đưa ra câu trả lời phù hợp với câu hỏi của người dùng. Nếu được sử dụng một cách hợp lý, ChatGPT có thể trở thành một trợ lý học tập thông minh và có ích cho học sinh.
+                        </p>
+                        <p>
+                            <strong>+Những ưu điểm và hạn chế của ChatGPT:</strong>
+                        </p>
+                        <p>
+                            <strong>a. Ưu điểm</strong>
+                            <ul>
+                                <li>Trả lời nhanh chóng và chính xác</li>
+                                <li>Cho phép người dùng cung cấp các chỉnh sửa tiếp theo</li>
+                                <li>Kiến thức sâu rộng về nhiều lĩnh vực</li>
+                                <li>Tương tác tự nhiên, cá nhân hóa cuộc trò chuyện</li>
+                                <li>Mở rộng kiến thức</li>
+                                <li>Được đào tạo để từ chối các yêu cầu không phù hợp</li>
+                            </ul>
+                        </p>
+                        <p>
+                            <strong>b. Hạn chế</strong>
+                            <ul>
+                                <li>Độ chính xác thông tin chưa tuyệt đối</li>
+                                <li>Hạn chế về ngôn ngữ</li>
+                                <li>Giới hạn trong xử lý nhóm từ phức tạp</li>
+                                <li>Dữ liệu bị giới hạn</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1679083216051-aa510a1a2c0e?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Ảnh minh họa ChatGPT">
+        </div>
+    </div>
+    
+
+</div>
+</body>
+</html>

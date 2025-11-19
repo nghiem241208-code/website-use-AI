@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGUYÊN TẮC SỬ DỤNG CHAT GPT TRONG HỌC TẬP</title>
+
+<style>
+    /* VARIABLES - PINK THEME (Standardized) */
+    :root {
+        --primary-color: #ff3399; /* Pink đậm */
+        --accent-color: #ff66b3; /* Pink vừa */
+        --light-bg: #fff0f7; /* Light Pink Background */
+        --text-color: #2c3e50;
+        --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        --border-radius: 14px;
+    }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        background: #f6f6f6;
+        color: var(--text-color);
+    }
+
+    /* Nav Bar */
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        padding: 15px 0;
+        background: #dd3086; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.25s;
+        background: var(--primary-color);
+    }
+    nav a:hover {
+        transform: translateY(-2px);
+        background: var(--accent-color);
+    }
+
+    /* Khung nội dung chính */
+    .container {
+        max-width: 960px; 
+        margin: 40px auto;
+        background: white;
+        padding: 40px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+    }
+
+    h1 {
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 700;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 15px;
+        font-size: 32px;
+    }
+    
+    /* NEW FLEXBOX LAYOUT: Buttons Left, Image Right */
+    .main-layout {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start; /* Căn trên cùng */
+    }
+    
+    /* Cột bên trái: Chứa 2 nút liên kết */
+    .left-column {
+        flex-grow: 1; 
+        display: flex;
+        flex-direction: column;
+        gap: 25px; /* Khoảng cách giữa các nút */
+        padding-top: 15px; /* Cân bằng với vị trí ảnh */
+    }
+    
+    /* Cột bên phải: Chứa ảnh - ĐÃ XÓA background & padding VIỀN HỒNG */
+    .image-box {
+        flex-shrink: 0; 
+        width: 350px; /* Kích thước cố định cho ảnh trên desktop */
+        /* background: var(--accent-color); <-- ĐÃ XÓA */
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        /* padding: 15px; <-- ĐÃ XÓA */
+    }
+
+    .image-box img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+    }
+    
+    /* Buttons (áp dụng cho thẻ <a>) */
+    .btn {
+        padding: 18px 30px; /* Tăng padding để nút to và rõ ràng hơn */
+        background: var(--primary-color);
+        color: white;
+        border-radius: 8px; 
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: 700;
+        transition: 0.3s transform, 0.3s background;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        text-align: center; 
+        width: 100%;
+        box-sizing: border-box;
+        
+        /* Đảm bảo thẻ <a> hiển thị như một button */
+        text-decoration: none; 
+        display: inline-block; 
+    }
+
+    .btn:hover {
+        background: #ff0066; 
+        transform: translateY(-2px); 
+    }
+    
+    /* 📱 MEDIA QUERY CHO THIẾT BỊ DI ĐỘNG */
+    /* Khi màn hình nhỏ hơn 768px, chuyển từ 2 cột sang 1 cột */
+    @media (max-width: 768px) {
+        .main-layout {
+            flex-direction: column; /* Xếp cột dọc trên mobile */
+            gap: 20px;
+        }
+        .left-column {
+            padding-top: 0; 
+            order: 1; /* Đặt nút bên dưới ảnh */
+        }
+        .image-box {
+            width: 100%; /* Chiếm toàn bộ chiều rộng */
+            flex-shrink: unset; 
+            margin-bottom: 10px; 
+            order: -1; /* Đặt ảnh lên trên nút */
+        }
+        .container {
+            margin: 20px 10px;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 26px;
+        }
+        .btn {
+            font-size: 16px;
+            padding: 15px 20px;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+<nav>
+    <a href="index.html">TRANG CHỦ</a>
+    <a href="muc1.html">THÔNG TIN</a>
+    <a href="muc2.html">VAI TRÒ</a>
+    <a href="muc3.html">NHỮNG SAI LẦM</a>
+    <a href="muc4.html">GIẢI PHÁP</a>
+</nav>
+
+<div class="container">
+    <h1>GIẢI PHÁP SỬ DỤNG CHAT GPT </h1>
+
+    <div class="main-layout">
+        
+        <div class="left-column">
+            
+            <a href="https://www.canva.com/design/DAG4XmXG4Qg/FC5JPrrussKJ9kWyZ_IcmA/edit?utm_content=DAG4XmXG4Qg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="btn">
+                Cẩm nang Chat GPT người bạn học thông minh
+            </a>
+
+            <a href="https://www.facebook.com/share/g/1MEJdLh4dw/?mibextid=wwXIfr" target="_blank" class="btn">
+                Góc thảo luận
+            </a>
+            <a href="https://nghiem241208-code.github.io/Study------web/" class="btn">
+                Góc tự học
+            </a>
+            
+            <p style="margin-top: 30px; font-size: 14px; color: #f6f6f6;">
+            </p>
+            
+        </div>
+        
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1684369175809-f9642140a1bd?q=80&w=1842&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+        </div>
+        
+    </div>
+
+</div>
+
+</body>
+</html>

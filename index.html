@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trang chủ</title>
+
+<style>
+    /* 🔴 BIẾN CHUẨN HÓA */
+    :root {
+        --primary-pink: #d55eb3;
+        --secondary-pink: #ed79d0;
+        --bg-color: #f0f6ff;
+        --text-color: #2c3e50;
+        --shadow: 0 4px 15px rgba(0,0,0,0.08);
+        --border-radius: 18px;
+    }
+
+    body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        background: var(--bg-color);
+        color: var(--text-color);
+    }
+    
+    /* 💥 SPLASH SCREEN */
+    #splash-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+        color: white;
+        z-index: 9999; /* Đảm bảo nó nằm trên tất cả */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        opacity: 1;
+        transition: opacity 0.5s ease-out; /* Hiệu ứng mờ dần */
+    }
+
+    #splash-screen.fade-out {
+        opacity: 0;
+    }
+
+    #splash-screen h1 {
+        font-size: 36px;
+        margin: 0;
+        font-weight: 700;
+        animation: pulse 1.5s infinite; /* Hiệu ứng nhấp nháy nhẹ */
+        padding: 0 20px;
+    }
+    
+    #splash-screen p {
+        font-size: 18px;
+        margin-top: 10px;
+        opacity: 0.9;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.01); }
+        100% { transform: scale(1); }
+    }
+
+
+    /* Header */
+    .header {
+        padding: 50px 20px;
+        text-align: center;
+        background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+        color: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .header h1 {
+        font-size: 36px;
+        margin: 0;
+        font-weight: 700;
+    }
+    .header p {
+        margin-top: 10px;
+        font-size: 18px;
+        opacity: 0.95;
+    }
+
+    /* Nav Bar (Sticky) */
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        padding: 15px 10px;
+        background: rgb(235, 61, 168); /* Hoặc dùng var(--primary-pink) */
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.25s;
+    }
+    nav a:hover {
+        transform: translateY(-3px);
+        background: #cc3377; /* Màu nhấn */
+    }
+
+
+    /* Grid các mục */
+    .menu-grid {
+        display: grid;
+        /* ✅ ĐẢM BẢO 4 CỘT TRONG 1 HÀNG TRÊN DESKTOP */
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 20px;
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .menu-item {
+        background: white;
+        padding: 30px 20px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        text-align: center;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s;
+        border: 2px solid transparent;
+        color: var(--text-color);
+        text-decoration: none;
+
+        /* Căn giữa icon + chữ */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .menu-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        border-color: var(--primary-pink);
+    }
+
+    .menu-item img {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 10px;
+        opacity: 0.9;
+    }
+
+    /* Giới thiệu */
+    .intro-box {
+        max-width: 1000px;
+        margin: 40px auto 80px;
+        background: white;
+        padding: 40px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .intro-box h2 {
+        color: #2176ff;
+        margin-bottom: 15px;
+        font-size: 26px;
+    }
+    
+    /* ======================================= */
+    /* 📱 MEDIA QUERY CHO THIẾT BỊ DI ĐỘNG */
+    /* ======================================= */
+    @media (max-width: 768px) {
+        .menu-grid {
+            /* ✅ CHUYỂN THÀNH 1 CỘT TRÊN ĐIỆN THOẠI */
+            grid-template-columns: 1fr; 
+            gap: 15px;
+            padding: 20px;
+        }
+        
+        .header h1, #splash-screen h1 {
+            font-size: 28px;
+        }
+        .header {
+             padding: 30px 15px;
+        }
+        .intro-box {
+            margin: 20px 15px 40px;
+            padding: 20px;
+        }
+    }
+
+</style>
+
+</head>
+<body>
+    
+    <div id="splash-screen">
+        <h1>ĐIỀU CHỈNH HÀNH VI SỬ DỤNG CHATGPT TRONG HỌC TẬP</h1>
+        <p>Tác giả: Võ Phú Thịnh-11A10 và Nguyễn Ngọc Vân Anh-11A7</p>
+    </div>
+
+    <div class="header">
+        <h1>ĐIỀU CHỈNH HÀNH VI SỬ DỤNG CHATGPT TRONG HỌC TẬP</h1>
+        <p>Tác giả: Võ Phú Thịnh-11A10 và Nguyễn Ngọc Vân Anh-11A7 | Mã dự án:…
+        </p>
+    </div>
+    <nav>
+        <a href="index.html">TRANG CHỦ</a>
+        <a href="muc1.html">THÔNG TIN</a>
+        <a href="muc2.html">VAI TRÒ</a>
+        <a href="muc3.html">NHỮNG SAI LẦM</a>
+        <a href="muc4.html">GIẢI PHÁP</a>
+    </nav>
+
+    <div class="menu-grid">
+
+        <a href="muc1.html" class="menu-item">
+            <img src="https://cdn3.iconfinder.com/data/icons/design-thinking/64/17_project_details-64.png">
+            <span>TỔNG QUAN VỀ CHAT GPT</span>
+        </a>
+
+        <a href="muc2.html" class="menu-item">
+            <img src="https://cdn1.iconfinder.com/data/icons/personality-traits-2/128/practical_experience_role_play_implement_operation-64.png">
+            <span>VAI TRÒ CỦA CHAT GPT</span>
+        </a>
+
+        <a href="muc3.html" class="menu-item">
+            <img src="https://cdn4.iconfinder.com/data/icons/business-527/64/4_document_error_mistake_business_office_corporation_job-64.png">
+            <span>NHỮNG SAI LẦM THƯỜNG GẶP KHI SỬ DỤNG CHAT GPT</span>
+        </a>
+
+        <a href="muc4.html" class="menu-item">
+            <img src="https://cdn0.iconfinder.com/data/icons/stem-science-technology-engineering-math-education/64/provider-solution-puzzle-missing-piece-64.png">
+            <span>GIẢI PHÁP SỬ DỤNG CHAT GPT TRONG HỌC TẬP</span>
+        </a>
+
+    </div>
+    
+
+    <div class="intro-box">
+        <h2>Giới thiệu</h2>
+        <p>
+            Trang web cung cấp cái nhìn tổng quan về ChatGPT, 
+            nêu rõ vai trò của nó trong học tập, chỉ ra những sai lầm học sinh 
+            thường mắc phải và hướng dẫn các nguyên tắc sử dụng đúng hiệu quả.
+        </p>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const splash = document.getElementById('splash-screen');
+        
+        // Cho màn hình splash hiển thị 1.5 giây
+        setTimeout(() => {
+            splash.classList.add('fade-out');
+            
+            // Sau khi hiệu ứng fade-out hoàn thành (0.5s), ẩn hẳn element
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 500); // 500ms = thời gian transition CSS
+            
+        }, 1500); // 1500ms = 1.5 giây hiển thị
+    });
+</script>
+</body>
+</html>
